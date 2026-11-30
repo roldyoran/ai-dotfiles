@@ -10,13 +10,13 @@ import { homedir } from "node:os";
 import { existsSync, readdirSync, statSync } from "node:fs";
 
 const THINKING: Record<string, { label: string; icon: string }> = {
-  off: { label: "reposo", icon: "○" },
-  minimal: { label: "mínimo", icon: "·" },
-  low: { label: "bajo", icon: "▲" },
-  medium: { label: "medio", icon: "●" },
-  high: { label: "alto", icon: "◆" },
-  xhigh: { label: "muy alto", icon: "⬢" },
-  max: { label: "máximo", icon: "✦" },
+  off: { label: "off", icon: "○" },
+  minimal: { label: "minimal", icon: "·" },
+  low: { label: "low", icon: "▲" },
+  medium: { label: "medium", icon: "●" },
+  high: { label: "high", icon: "◆" },
+  xhigh: { label: "very high", icon: "⬢" },
+  max: { label: "max", icon: "✦" },
 };
 
 // Legacy π: thick top bar + short left leg + long right leg.
@@ -233,7 +233,7 @@ function paintHeader(pi: ExtensionAPI, ctx: ExtensionContext) {
       const level = levelOf(pi);
       const meta = THINKING[level] ?? { label: level, icon: "●" };
       const provider = ctx.model?.provider ?? "—";
-      const modelId = ctx.model?.id ?? "sin modelo";
+      const modelId = ctx.model?.id ?? "no model";
       const { ext, skills, prompts } = counts(pi, ctx);
       const dir = basename(ctx.cwd) || ctx.cwd;
 
@@ -276,12 +276,12 @@ function paintHeader(pi: ExtensionAPI, ctx: ExtensionContext) {
         centerCell("", leftW),
       ];
       const R = [
-        padEndVisible(` ${head("Modelo")}`, rightW),
+        padEndVisible(` ${head("Model")}`, rightW),
         padEndVisible(` ${val(truncateToWidth(modelId, rightW - 2))}`, rightW),
         padEndVisible(` ${dim(truncateToWidth(provider, rightW - 2))}`, rightW),
-        padEndVisible(` ${head("Esfuerzo")}`, rightW),
+        padEndVisible(` ${head("Effort")}`, rightW),
         padEndVisible(` ${theme.fg("warning", `${level} ${meta.icon}`)} ${dim(meta.label)}`, rightW),
-        padEndVisible(` ${head("Sistema")}`, rightW),
+        padEndVisible(` ${head("System")}`, rightW),
         padEndVisible(` ${mut("ext")} ${val(`${ext}`)}  ${mut("skills")} ${val(`${skills}`)}  ${mut("prompts")} ${val(`${prompts}`)}`, rightW),
         padEndVisible(` ${dim(`v${VERSION}`)}`, rightW),
       ];
