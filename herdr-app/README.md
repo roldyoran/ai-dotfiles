@@ -2,6 +2,10 @@
 
 > 🇪🇸 Versión en español: [README.es.md](README.es.md)
 
+> ⚠️ `layouts/roldy-theme.json` (v1) is **discontinued**. The active theme is
+> `layouts/roldy-v2.json` — new and improved (glass look at 85–90%, terminal
+> at 70%, solid path header, borderless, reminders included).
+
 Backup of the custom Herdr Desktop setup (Windows). This folder is the
 source of truth for the custom theme — the live app reads from
 `~/.config/herdr-app` (`$HERDR_APP_HOME` overrides), so restoring means
@@ -13,10 +17,13 @@ copying these files there and hot-reloading.
 herdr-desktop/
   README.md                     # This file (EN) — see README.es.md for Spanish
   README.es.md                  # Spanish version
-  layouts/roldy-theme.json      # active layout (clone of main, v0.1.15)
-  mods/roldy-tabs/main.js         # tabs bar (clone of shipped tabs, X always visible)
+  layouts/roldy-theme.json      # v1 DISCONTINUED (clone of main, v0.1.15)
+  layouts/roldy-v2.json         # ACTIVE layout (clone of main, v0.1.20) — new and improved
+  mods/roldy-tabs/main.js         # tabs bar (fresh clone of current tabs, X always visible)
   mods/roldy-tabs/mod.json
-  mods/roldy-tabs/win-*.svg       # window buttons (from clone)
+  mods/roldy-tabs/foot-*.svg + sidebar.js + preview.svg  # assets of the fresh clone
+  mods/roldy-pane/main.js         # pane header (clone of sheet-pane, 85% header)
+  mods/roldy-pane/mod.json
   mods/always-notify/main.js    # sound + toast on EVERY agent transition
   mods/always-notify/mod.json
   mods/water-reminder/main.js + drop.svg + sounds/  # drink-water reminder every 32 min (timer + toast)
@@ -27,7 +34,7 @@ herdr-desktop/
   backgrounds/imagen-back-2.jpg # alternate background
 ```
 
-Backed up: only the custom theme (layout + 4 custom mods + backgrounds in use).
+Backed up: only the custom theme (layouts + 5 custom mods + backgrounds in use).
 Not backed up (machine-local, edited in the app):
 
 - `settings.json` — zoom, sounds, fonts, appearance, telemetry (see Sounds & settings)

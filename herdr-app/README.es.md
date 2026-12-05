@@ -2,6 +2,10 @@
 
 > 🇬🇧 English version: [README.md](README.md)
 
+> ⚠️ `layouts/roldy-theme.json` (v1) está **descontinuado**. El tema activo es
+> `layouts/roldy-v2.json` — nuevo y mejorado (look glass al 85–90%, terminal
+> al 70%, cabecera de ruta sólida, sin bordes, recordatorios incluidos).
+
 Backup del setup personalizado de Herdr Desktop (Windows). Esta carpeta es la
 fuente de verdad del tema — la app viva lee desde `~/.config/herdr-app`
 (`$HERDR_APP_HOME` lo cambia), así que restaurar es copiar estos archivos ahí
@@ -13,10 +17,13 @@ y recargar en caliente.
 herdr-desktop/
   README.md                     # Este archivo en inglés — ver README.es.md para español
   README.es.md                  # Este archivo
-  layouts/roldy-theme.json      # layout activo (clon de main, v0.1.15)
-  mods/roldy-tabs/main.js         # barra de tabs (clon de tabs, X siempre visible)
+  layouts/roldy-theme.json      # v1 DESCONTINUADO (clon de main, v0.1.15)
+  layouts/roldy-v2.json         # layout ACTIVO (clon de main, v0.1.20) — nuevo y mejorado
+  mods/roldy-tabs/main.js         # barra de tabs (clon fresco de tabs actual, X siempre visible)
   mods/roldy-tabs/mod.json
-  mods/roldy-tabs/win-*.svg       # botones de ventana (del clon)
+  mods/roldy-tabs/foot-*.svg + sidebar.js + preview.svg  # assets del clon fresco
+  mods/roldy-pane/main.js         # cabecera de panel (clon de sheet-pane, cabecera al 85%)
+  mods/roldy-pane/mod.json
   mods/always-notify/main.js    # sonido + toast en CADA transición del agente
   mods/always-notify/mod.json
   mods/water-reminder/main.js + drop.svg + sounds/  # recordatorio de agua cada 32 min (timer + toast)
@@ -27,7 +34,7 @@ herdr-desktop/
   backgrounds/imagen-back-2.jpg # fondo alternativo
 ```
 
-Respaldado: solo el tema custom (layout + 4 mods + fondos en uso).
+Respaldado: solo el tema custom (layouts + 5 mods + fondos en uso).
 No respaldado (local de la máquina, se edita en la app):
 
 - `settings.json` — zoom, sonidos, fuentes, apariencia, telemetría (ver Sonidos y ajustes)
